@@ -5,7 +5,7 @@ import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 
 
-test ('validar item no carrinho', async ({page}) => {
+test ('deve adicionar item ao carrinho e finalizar checkout', async ({page}) => {
     await page.goto('/');
 
     const loginPage = new LoginPage(page);
@@ -34,5 +34,5 @@ test ('validar item no carrinho', async ({page}) => {
 
     await checkoutPage.finishCheckout();
 
-    await expect(page.getByText('Thank you for your order!')).toBeVisible();
+    await expect(checkoutPage.orderCompleteMessage).toBeVisible();
 })

@@ -9,6 +9,7 @@ export class CheckoutPage {
     readonly tax: Locator;
     readonly total: Locator;
     private readonly finishButton: Locator;
+    readonly orderCompleteMessage: Locator;
 
 
     constructor(page: Page) {
@@ -21,6 +22,7 @@ export class CheckoutPage {
         this.tax = page.locator('[data-test="tax-label"]');
         this.total = page.locator('[data-test="total-label"]');
         this.finishButton = page.locator('[data-test="finish"]');
+        this.orderCompleteMessage = page.getByText('Thank you for your order!')
     }
 
     async form(firstName: string, lastName: string, postalCode: string){
